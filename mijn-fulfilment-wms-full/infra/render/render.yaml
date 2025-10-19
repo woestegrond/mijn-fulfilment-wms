@@ -1,0 +1,20 @@
+
+services:
+  - type: web
+    name: woestegrond-api
+    env: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: infra/docker/api.Dockerfile
+    envVars:
+      - key: JWT_SECRET
+        sync: false
+  - type: web
+    name: woestegrond-frontend
+    env: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: infra/docker/frontend.Dockerfile
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE
+        sync: false
